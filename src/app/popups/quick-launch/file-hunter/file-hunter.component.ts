@@ -14,21 +14,15 @@ export class FileHunterComponent implements OnInit {
   @Output() gameLink: EventEmitter<string> = new EventEmitter<string>();
   @ViewChild('fileHunterDropdown', { static: true }) private fileHunterDropdown!: NgbDropdown;
 
+  readonly listMode = DisplayModes.list;
+  readonly newAdditionsMode = DisplayModes.newAdditions;
   openedSubject = new Subject<void>();
-  private currentDisplayMode!: DisplayModes;
+  currentDisplayMode!: DisplayModes;
 
   constructor() { }
 
   ngOnInit(): void {
     this.currentDisplayMode = DisplayModes.list;
-  }
-
-  isListMode(): boolean {
-    return this.currentDisplayMode === DisplayModes.list;
-  }
-
-  isNewAdditionsMode(): boolean {
-    return this.currentDisplayMode === DisplayModes.newAdditions;
   }
 
   setListMode() {
