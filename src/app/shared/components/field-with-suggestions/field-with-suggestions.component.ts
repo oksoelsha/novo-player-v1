@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
@@ -6,7 +6,7 @@ import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
   templateUrl: './field-with-suggestions.component.html',
   styleUrls: ['./field-with-suggestions.component.sass']
 })
-export class FieldWithSuggestionsComponent {
+export class FieldWithSuggestionsComponent implements OnInit {
 
   @Input() parentMenuOpen = false;
   @Input() value!: string;
@@ -18,8 +18,13 @@ export class FieldWithSuggestionsComponent {
   @ViewChildren('suggestionsList') private suggestionsList!: QueryList<ElementRef>;
 
   suggestions: string[] | undefined = [];
+  private availableOprions: string[] | undefined;
 
   constructor() { }
+
+  ngOnInit(): void {
+    this.availableOprions = Array.from(this.suggestionsMap.keys());
+  }
 
   showSuggestions(event: any) {
     this.showSuggestionsForGivenInput(event.target.value);
@@ -57,8 +62,8 @@ export class FieldWithSuggestionsComponent {
       const lastIndexSpace = inputText.lastIndexOf(' ');
       if (lastIndexTrigger === inputText.length - 1) {
         if (lastIndexTrigger === 0 || inputText.charAt(lastIndexTrigger - 1) === ' ') {
-          const allPossibleSuggestions = Array.from(this.suggestionsMap.keys());
-          this.setSuggestionsList(undefined, allPossibleSuggestions);
+          const possibleSuggestions = this.availableOprions;
+          this.setSuggestionsList(undefined, possibleSuggestions);
         } else {
           this.suggestionsDropdown.close();
         }
@@ -68,25 +73,25 @@ export class FieldWithSuggestionsComponent {
         const argument = inputText.substring(lastIndexTrigger + 1, lastIndexSpace);
         const values = this.suggestionsMap.get(argument);
         if (values != null) {
-          const allPossibleSuggestions = values;
-          this.setSuggestionsList(undefined, allPossibleSuggestions);
+          const possibleSuggestions = values;
+          this.setSuggestionsList(undefined, possibleSuggestions);
         } else {
           this.suggestionsDropdown.close();
         }
       } else {
         let textToMatch: string;
-        let allPossibleSuggestions: string[] | undefined;
+        let possibleSuggestions: string[] | undefined;
         if (inputText.length - 1 > lastIndexSpace && lastIndexSpace > lastIndexTrigger) {
           // we're inside the argument value
           const argument = inputText.substring(lastIndexTrigger + 1, lastIndexSpace);
-          allPossibleSuggestions = this.suggestionsMap.get(argument);
+          possibleSuggestions = this.suggestionsMap.get(argument);
           textToMatch = inputText.substring(lastIndexSpace + 1);
         } else {
           // we're inside the argument
-          allPossibleSuggestions = Array.from(this.suggestionsMap.keys());
+          possibleSuggestions = this.availableOprions;
           textToMatch = inputText.substring(lastIndexTrigger + 1);
         }
-        this.setSuggestionsList(textToMatch, allPossibleSuggestions);
+        this.setSuggestionsList(textToMatch, possibleSuggestions);
       }
     } else {
       this.suggestionsDropdown.close();
@@ -108,14 +113,14 @@ export class FieldWithSuggestionsComponent {
     return lastIndexTrigger;
   }
 
-  private setSuggestionsList(textToMatch: string | undefined, allPossibleSuggestions: string[] | undefined) {
+  private setSuggestionsList(textToMatch: string | undefined, possibleSuggestions: string[] | undefined) {
     if (textToMatch) {
-      if (allPossibleSuggestions) {
-        this.suggestions = allPossibleSuggestions.filter(s => s.toLowerCase().startsWith(textToMatch.toLowerCase()));
+      if (possibleSuggestions) {
+        this.suggestions = possibleSuggestions.filter(s => s.toLowerCase().startsWith(textToMatch.toLowerCase()));
         this.suggestionsDropdown.open();
       }
     } else {
-      this.suggestions = allPossibleSuggestions;
+      this.suggestions = possibleSuggestions;
       this.suggestionsDropdown.open();
     }
   }
