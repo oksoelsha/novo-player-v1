@@ -69,6 +69,7 @@ export class RelatedGamesService {
         this.excludedStrings.add('en');
         this.excludedStrings.add('y');
         this.excludedStrings.add('&');
+        this.excludedStrings.add('super');
     }
 
     private initIdToCluster() {
@@ -248,7 +249,7 @@ export class RelatedGamesService {
                             ? this.NAME_MATCH_ONE_IN_MANY_WORDS_SCORE : this.NAME_MATCH_TWO_OR_MORE_IN_MANY_WORDS_SCORE);
                     }
                 }
-            })
+            });
         });
         return score;
     }
@@ -343,8 +344,8 @@ export class RelatedGamesService {
 }
 
 class SimilarGame {
-    relatedGame: Game;
-    score: number;
+    readonly relatedGame: Game;
+    readonly score: number;
 
     constructor(relatedGame: Game, score: number) {
         this.relatedGame = relatedGame;
