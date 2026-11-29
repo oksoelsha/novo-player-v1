@@ -1,70 +1,72 @@
 export class BlueMSXUtils {
 
-  static commandLineArguments = new Map<string, string[]>();
+  static commandLineArguments: any[] = [];
 
-  static getCommandLineArgumentsMap(): Map<string, string[]> {
-    if (this.commandLineArguments.size === 0) {
+  static getCommandLineArgumentsStructure(): any[] {
+    if (this.commandLineArguments.length === 0) {
       const machines = [
-        'MSX',
-        'MSX - C-BIOS',
-        'MSX - Japanese',
-        'MSX - Arabic',
-        'MSX2',
-        'MSX2 - C-BIOS',
-        'MSX2 - Japanese',
-        'MSX2 - Arabic',
-        'MSX2+',
-        'MSX2+ - C-BIOS',
-        'MSXturboR',
-        'COL - ColecoVision',
-        'COL - ColecoVision w Super Game Module',
-        'SVI - Spectravideo SVI-318',
-        'SVI - Spectravideo SVI-328',
-        'SEGA - SG-1000'
+        { value: 'MSX' },
+        { value: 'MSX - C-BIOS' },
+        { value: 'MSX - Japanese' },
+        { value: 'MSX - Arabic' },
+        { value: 'MSX2' },
+        { value: 'MSX2 - C-BIOS' },
+        { value: 'MSX2 - Japanese' },
+        { value: 'MSX2 - Arabic' },
+        { value: 'MSX2+' },
+        { value: 'MSX2+ - C-BIOS' },
+        { value: 'MSXturboR' },
+        { value: 'COL - ColecoVision' },
+        { value: 'COL - ColecoVision w Super Game Module' },
+        { value: 'SVI - Spectravideo SVI-318' },
+        { value: 'SVI - Spectravideo SVI-328' },
+        { value: 'SEGA - SG-1000' }
       ];
       const romTypes = [
-        'ASCII8',
-        'ASCII8SRAM8',
-        'ASCII16',
-        'ASCII16-X',
-        'ASCII16SRAM2',
-        'Konami',
-        'KonamiSCC',
-        'GenericKonami',
-        'Yamanooto',
-        'MSXDOS2',
-        'scc',
-        'scc+',
-        'Coleco',
-        'SG1000'
+        { value: 'ASCII8' },
+        { value: 'ASCII8SRAM8' },
+        { value: 'ASCII16' },
+        { value: 'ASCII16-X', version: '>= 3.0.1' },
+        { value: 'ASCII16SRAM2' },
+        { value: 'Konami' },
+        { value: 'KonamiSCC' },
+        { value: 'GenericKonami' },
+        { value: 'Yamanooto', version: '>= 3.0.1' },
+        { value: 'MSXDOS2' },
+        { value: 'scc', version: '< 3.1.0' },
+        { value: 'scc+', version: '< 3.1.0' },
+        { value: 'Coleco' },
+        { value: 'SG1000' }
       ];
       const extraRams = [
-        '16',
-        '32',
-        '48',
-        '64',
-        '512',
-        '1024',
-        '2048',
-        '4096'
+        { value: '16' },
+        { value: '32' },
+        { value: '48' },
+        { value: '64' },
+        { value: '512' },
+        { value: '1024' },
+        { value: '2048' },
+        { value: '4096' }
       ];
       const specialCarts = [
-        'GFX9000',
-        'VIDEO9000'
+        { value: 'scc', version: '>= 3.1.0' },
+        { value: 'scc+', version: '>= 3.1.0' },
+        { value: 'GFX9000', version: '>= 3.2.0' },
+        { value: 'VIDEO9000', version: '>= 3.2.0' }
       ];
 
-      this.commandLineArguments.set('ide1primary', []);
-      this.commandLineArguments.set('ide1secondary', []);
-      this.commandLineArguments.set('machine', machines);
-      this.commandLineArguments.set('romtype1', romTypes);
-      this.commandLineArguments.set('romtype2', romTypes);
-      this.commandLineArguments.set('scc', []);
-      this.commandLineArguments.set('sccplus', []);
-      this.commandLineArguments.set('special1', specialCarts);
-      this.commandLineArguments.set('special2', specialCarts);
-      this.commandLineArguments.set('fmpac', []);
-      this.commandLineArguments.set('pac', []);
-      this.commandLineArguments.set('extram', extraRams);
+      this.commandLineArguments.push([{ value: 'ide1primary' }, []]);
+      this.commandLineArguments.push([{ value: 'ide1secondary' }, []]);
+      this.commandLineArguments.push([{ value: 'machine' }, machines]);
+      this.commandLineArguments.push([{ value: 'romtype1' }, romTypes]);
+      this.commandLineArguments.push([{ value: 'romtype2' }, romTypes]);
+      this.commandLineArguments.push([{ value: 'scc', version: '>= 3.1.0' }, []]);
+      this.commandLineArguments.push([{ value: 'sccplus', version: '>= 3.1.0' }, []]);
+      this.commandLineArguments.push([{ value: 'special1', version: '>= 3.1.0' }, specialCarts]);
+      this.commandLineArguments.push([{ value: 'special2', version: '>= 3.1.0' }, specialCarts]);
+      this.commandLineArguments.push([{ value: 'fmpac', version: '>= 3.1.0' }, []]);
+      this.commandLineArguments.push([{ value: 'pac', version: '>= 3.1.0' }, []]);
+      this.commandLineArguments.push([{ value: 'extram', version: '>= 3.1.0' }, extraRams]);
     }
     return this.commandLineArguments;
   }

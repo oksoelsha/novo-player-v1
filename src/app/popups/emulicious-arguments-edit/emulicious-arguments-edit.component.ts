@@ -1,7 +1,6 @@
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { EmuliciousUtils } from '../../models/emulicious-utils';
 import { Game } from '../../models/game';
-import { LocalizationService } from '../../services/localization.service';
 import { PopupComponent } from '../popup.component';
 
 @Component({
@@ -19,7 +18,7 @@ export class EmuliciousArgumentsEditComponent extends PopupComponent implements 
   emuliciousArguments: string | undefined;
   emuliciousOverrideSettings: boolean | undefined;
 
-  constructor(protected changeDetector: ChangeDetectorRef, private localizationService: LocalizationService) {
+  constructor(protected changeDetector: ChangeDetectorRef) {
     super(changeDetector);
   }
 
@@ -39,8 +38,8 @@ export class EmuliciousArgumentsEditComponent extends PopupComponent implements 
     this.emuliciousOverrideSettings = this.game.emuliciousOverrideSettings;
   }
 
-  getEmuliciousArgumentsMap(): Map<string, string[]> {
-    return EmuliciousUtils.getCommandLineArgumentsMap();
+  getEmuliciousArgumentsStructure(): any[] {
+    return EmuliciousUtils.getCommandLineArgumentsStructure();
   }
 
   save() {

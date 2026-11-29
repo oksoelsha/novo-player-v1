@@ -107,8 +107,8 @@ export class SettingsComponent implements OnInit, AfterViewInit, DeactivateCompo
     }
   }
 
-  getBlueMSXArgumentsMap(): Map<string, string[]> {
-    return BlueMSXUtils.getCommandLineArgumentsMap();
+  getBlueMSXArgumentsStructure(): any[] {
+    return BlueMSXUtils.getCommandLineArgumentsStructure();
   }
 
   setBluemsxParams(bluemsxParams: string) {
@@ -116,8 +116,8 @@ export class SettingsComponent implements OnInit, AfterViewInit, DeactivateCompo
     this.submitDisabled = false;
   }
 
-  getEmuliciousArgumentsMap(): Map<string, string[]> {
-    return EmuliciousUtils.getCommandLineArgumentsMap();
+  getEmuliciousArgumentsStructure(): any[] {
+    return EmuliciousUtils.getCommandLineArgumentsStructure();
   }
 
   setEmuliciousParams(emuliciousParams: string) {

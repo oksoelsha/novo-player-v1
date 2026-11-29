@@ -1,46 +1,46 @@
 export class OpenMSXUtils {
 
-  static commandLineArguments = new Map<string, string[]>();
+  static commandLineArguments: any[] = [];
 
-  static getCommandLineArgumentsMap(): Map<string, string[]> {
-    if (this.commandLineArguments.size === 0) {
+  static getCommandLineArgumentsStructure(): any[] {
+    if (this.commandLineArguments.length === 0) {
       const romTypes = [
-        'ASCII8',
-        'ASCII16',
-        'ASCII16-X',
-        'Konami',
-        'KonamiSCC',
-        'KonamiUltimateCollection',
-        'Normal',
-        'page2',
-        'page12',
-        'page23',
-        'yamanooto'
+        { value: 'ASCII8' },
+        { value: 'ASCII16' },
+        { value: 'ASCII16-X', version: '>= 21' },
+        { value: 'Konami' },
+        { value: 'KonamiSCC' },
+        { value: 'KonamiUltimateCollection' },
+        { value: 'Normal' },
+        { value: 'page2' },
+        { value: 'page12' },
+        { value: 'page23' },
+        { value: 'yamanooto', version: '>= 21' }
       ];
       const extensions = [
-        '2nd_PSG',
-        'audio',
-        'fmpac',
-        'gfx9000',
-        'ide',
-        'mbstereo',
-        'MegaFlashROM_SCC+_SD',
-        'moonsound',
-        'ram4mb',
-        'scc',
-        'scc+'
+        { value: '2nd_PSG', version: '>= 18' },
+        { value: 'audio' },
+        { value: 'fmpac' },
+        { value: 'gfx9000' },
+        { value: 'ide' },
+        { value: 'mbstereo' },
+        { value: 'MegaFlashROM_SCC+_SD' },
+        { value: 'moonsound' },
+        { value: 'ram4mb' },
+        { value: 'scc' },
+        { value: 'scc+' }
       ];
 
-      this.commandLineArguments.set('carta', []);
-      this.commandLineArguments.set('cartb', []);
-      this.commandLineArguments.set('command', []);
-      this.commandLineArguments.set('diska', []);
-      this.commandLineArguments.set('diskb', []);
-      this.commandLineArguments.set('ext', extensions);
-      this.commandLineArguments.set('ips', []);
-      this.commandLineArguments.set('romtype', romTypes);
-      this.commandLineArguments.set('replay', []);
-      this.commandLineArguments.set('script', []);
+      this.commandLineArguments.push([{ value: 'carta' }, []]);
+      this.commandLineArguments.push([{ value: 'cartb' }, []]);
+      this.commandLineArguments.push([{ value: 'command' }, []]);
+      this.commandLineArguments.push([{ value: 'diska' }, []]);
+      this.commandLineArguments.push([{ value: 'diskb' }, []]);
+      this.commandLineArguments.push([{ value: 'ext' }, extensions]);
+      this.commandLineArguments.push([{ value: 'ips' }, []]);
+      this.commandLineArguments.push([{ value: 'romtype' }, romTypes]);
+      this.commandLineArguments.push([{ value: 'replay' }, []]);
+      this.commandLineArguments.push([{ value: 'script' }, []]);
     }
     return this.commandLineArguments;
   }

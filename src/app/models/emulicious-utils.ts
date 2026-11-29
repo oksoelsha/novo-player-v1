@@ -1,32 +1,32 @@
 export class EmuliciousUtils {
 
-  static commandLineArguments = new Map<string, string[]>();
+  static commandLineArguments: any[] = [];
 
-  static getCommandLineArgumentsMap(): Map<string, string[]> {
-    if (this.commandLineArguments.size === 0) {
+  static getCommandLineArgumentsStructure(): any[] {
+    if (this.commandLineArguments.length === 0) {
       const properties = [
-        'MSXBIOS=',
-        'MSX2BIOS=',
-        'MSX2SubROM=',
-        'MSXDOS2ROM=',
-        'MSXDiskROM=',
-        'MSXSCCCartridgeEnabled=',
-        'MSXFMPACROM=',
-        'MSXModel=0',
-        'MSXModel=1',
-        'Scale=',
-        'System=MSX'
+        { value: 'MSXBIOS=' },
+        { value: 'MSX2BIOS=' },
+        { value: 'MSX2SubROM=' },
+        { value: 'MSXDOS2ROM=' },
+        { value: 'MSXDiskROM=' },
+        { value: 'MSXSCCCartridgeEnabled=' },
+        { value: 'MSXFMPACROM=' },
+        { value: 'MSXModel=0' },
+        { value: 'MSXModel=1' },
+        { value: 'Scale=' },
+        { value: 'System=MSX' }
       ];
 
-      this.commandLineArguments.set('muted', []);
-      this.commandLineArguments.set('scale', []);
-      this.commandLineArguments.set('link', []);
-      this.commandLineArguments.set('linkport', []);
-      this.commandLineArguments.set('fullscreen', []);
-      this.commandLineArguments.set('set', properties);
-      this.commandLineArguments.set('turbo', []);
-      this.commandLineArguments.set('throttle', []);
-      this.commandLineArguments.set('disassemble', []);
+      this.commandLineArguments.push([{ value: 'muted' }, []]);
+      this.commandLineArguments.push([{ value: 'scale' }, []]);
+      this.commandLineArguments.push([{ value: 'link' }, []]);
+      this.commandLineArguments.push([{ value: 'linkport' }, []]);
+      this.commandLineArguments.push([{ value: 'fullscreen' }, []]);
+      this.commandLineArguments.push([{ value: 'set' }, properties]);
+      this.commandLineArguments.push([{ value: 'turbo' }, []]);
+      this.commandLineArguments.push([{ value: 'throttle' }, []]);
+      this.commandLineArguments.push([{ value: 'disassemble' }, []]);
     }
     return this.commandLineArguments;
   }

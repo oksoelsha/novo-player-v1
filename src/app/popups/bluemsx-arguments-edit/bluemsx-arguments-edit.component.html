@@ -2,9 +2,9 @@
     <div class="d-inline-block pe-2">{{ 'popups.editemulatorarguments.bluemsxarguments' | translate }}</div>
     <div class="d-inline-block mb-3">
         <div class="bluemsx-arguments">
-            <app-field-with-suggestions [value]="bluemsxArguments" [suggestionsMap]="getBlueMSXArgumentsMap()"
-                trigger="/" (userInputOutput)="bluemsxArguments = $event" placement="bottom"
-                [ngbTooltip]="'settings.bluemsxparamstooltip' | translate"></app-field-with-suggestions>
+            <app-field-with-suggestions [value]="bluemsxArguments" sideNoteLabel="blueMSX"
+                [suggestionsStructure]="getBlueMSXArgumentsStructure()" trigger="/" (userInputOutput)="bluemsxArguments = $event"
+                placement="bottom" [ngbTooltip]="'settings.bluemsxparamstooltip' | translate"></app-field-with-suggestions>
         </div>
     </div>
     <div class="form-check ms-3">

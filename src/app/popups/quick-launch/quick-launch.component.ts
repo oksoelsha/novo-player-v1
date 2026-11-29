@@ -50,8 +50,8 @@ export class QuickLaunchComponent extends PopupComponent implements OnInit, Afte
     super.open();
   }
 
-  getOpenMSXArgumentsMap(): Map<string, string[]> {
-    return OpenMSXUtils.getCommandLineArgumentsMap();
+  getOpenMSXArgumentsStructure(): any[] {
+    return OpenMSXUtils.getCommandLineArgumentsStructure();
   }
 
   setOpenmsxParams(parameters: string) {

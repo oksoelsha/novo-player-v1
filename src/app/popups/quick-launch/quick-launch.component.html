@@ -24,7 +24,7 @@
         <div class="table-row">
             <div class="table-cell pe-2">{{ 'popups.quicklaunch.arguments' | translate }}</div>
             <div class="table-cell medium-input">
-                <app-field-with-suggestions [suggestionsMap]="getOpenMSXArgumentsMap()" trigger="-"
+                <app-field-with-suggestions sideNoteLabel="openMSX" [suggestionsStructure]="getOpenMSXArgumentsStructure()" trigger="-"
                     (userInputOutput)="setOpenmsxParams($event)" placement="bottom" [value]="parameters"
                     [ngbTooltip]="'popups.quicklaunch.openmsxparamstooltip' | translate"></app-field-with-suggestions>
             </div>

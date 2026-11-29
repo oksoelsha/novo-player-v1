@@ -10,20 +10,21 @@ export class FieldWithSuggestionsComponent implements OnInit {
 
   @Input() parentMenuOpen = false;
   @Input() value!: string;
-  @Input() suggestionsMap!: Map<string, string[]>;
+  @Input() sideNoteLabel!: string;
+  @Input() suggestionsStructure!: any[];
   @Input() trigger = '';
   @Output() userInputOutput = new EventEmitter<string>();
   @ViewChild('inputField') private inputField!: ElementRef;
   @ViewChild('suggestionsDropdown', { static: true }) private suggestionsDropdown!: NgbDropdown;
   @ViewChildren('suggestionsList') private suggestionsList!: QueryList<ElementRef>;
 
-  suggestions: string[] | undefined = [];
-  private availableOprions: string[] | undefined;
+  suggestions: any[] | undefined = [];
+  private availableOptions: any[] | undefined;
 
   constructor() { }
 
   ngOnInit(): void {
-    this.availableOprions = Array.from(this.suggestionsMap.keys());
+    this.availableOptions = this.suggestionsStructure.map(s => s[0]);
   }
 
   showSuggestions(event: any) {
@@ -75,7 +76,7 @@ export class FieldWithSuggestionsComponent implements OnInit {
       const lastIndexSpace = inputText.lastIndexOf(' ');
       if (lastIndexTrigger === inputText.length - 1) {
         if (lastIndexTrigger === 0 || inputText.charAt(lastIndexTrigger - 1) === ' ') {
-          const possibleSuggestions = this.availableOprions;
+          const possibleSuggestions = this.availableOptions;
           this.setSuggestionsList(undefined, possibleSuggestions);
         } else {
           this.suggestionsDropdown.close();
@@ -84,7 +85,7 @@ export class FieldWithSuggestionsComponent implements OnInit {
           inputText.indexOf(' ', lastIndexTrigger) === lastIndexSpace) {
         // we typed the complete command
         const argument = inputText.substring(lastIndexTrigger + 1, lastIndexSpace);
-        const values = this.suggestionsMap.get(argument);
+        const values = this.suggestionsStructure.find(a => a[0].value === argument)[1];
         if (values != null) {
           const possibleSuggestions = values;
           this.setSuggestionsList(undefined, possibleSuggestions);
@@ -93,15 +94,15 @@ export class FieldWithSuggestionsComponent implements OnInit {
         }
       } else {
         let textToMatch: string;
-        let possibleSuggestions: string[] | undefined;
+        let possibleSuggestions: any[] | undefined;
         if (inputText.length - 1 > lastIndexSpace && lastIndexSpace > lastIndexTrigger) {
           // we're inside the argument value
           const argument = inputText.substring(lastIndexTrigger + 1, lastIndexSpace);
-          possibleSuggestions = this.suggestionsMap.get(argument);
+          possibleSuggestions = this.suggestionsStructure.find(a => a[0].value === argument)[1];
           textToMatch = inputText.substring(lastIndexSpace + 1);
         } else {
           // we're inside the argument
-          possibleSuggestions = this.availableOprions;
+          possibleSuggestions = this.availableOptions;
           textToMatch = inputText.substring(lastIndexTrigger + 1);
         }
         this.setSuggestionsList(textToMatch, possibleSuggestions);
@@ -112,10 +113,10 @@ export class FieldWithSuggestionsComponent implements OnInit {
     this.userInputOutput.emit(this.value);
   }
 
-  private setSuggestionsList(textToMatch: string | undefined, possibleSuggestions: string[] | undefined) {
+  private setSuggestionsList(textToMatch: string | undefined, possibleSuggestions: any[] | undefined) {
     if (textToMatch) {
       if (possibleSuggestions) {
-        this.suggestions = possibleSuggestions.filter(s => s.toLowerCase().startsWith(textToMatch.toLowerCase()));
+        this.suggestions = possibleSuggestions.filter(s => s.value.toLowerCase().startsWith(textToMatch.toLowerCase()));
         this.suggestionsDropdown.open();
       }
     } else {

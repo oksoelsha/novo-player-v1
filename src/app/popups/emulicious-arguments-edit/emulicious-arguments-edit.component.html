@@ -2,8 +2,9 @@
     <div class="d-inline-block pe-2">{{ 'popups.editemulatorarguments.emuliciousarguments' | translate }}</div>
     <div class="d-inline-block mb-3">
         <div class="emulicious-arguments">
-            <app-field-with-suggestions [value]="emuliciousArguments" [suggestionsMap]="getEmuliciousArgumentsMap()"
-                trigger="-" (userInputOutput)="emuliciousArguments = $event" placement="bottom"
+            <app-field-with-suggestions [value]="emuliciousArguments" sideNoteLabel="Emulicious"
+                [suggestionsStructure]="getEmuliciousArgumentsStructure()" trigger="-"
+                (userInputOutput)="emuliciousArguments = $event" placement="bottom"
                 [ngbTooltip]="'settings.emuliciousparamstooltip' | translate"></app-field-with-suggestions>
         </div>
     </div>

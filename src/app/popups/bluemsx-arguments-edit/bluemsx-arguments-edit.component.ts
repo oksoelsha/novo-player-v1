@@ -1,7 +1,6 @@
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { BlueMSXUtils } from '../../models/bluemsx-utils';
 import { Game } from '../../models/game';
-import { LocalizationService } from '../../services/localization.service';
 import { PopupComponent } from '../popup.component';
 
 @Component({
@@ -19,7 +18,7 @@ export class BluemsxArgumentsEditComponent extends PopupComponent implements OnI
   bluemsxArguments: string | undefined;
   bluemsxOverrideSettings: boolean | undefined;
 
-  constructor(protected changeDetector: ChangeDetectorRef, private localizationService: LocalizationService) {
+  constructor(protected changeDetector: ChangeDetectorRef) {
     super(changeDetector);
   }
 
@@ -39,8 +38,8 @@ export class BluemsxArgumentsEditComponent extends PopupComponent implements OnI
     this.bluemsxOverrideSettings = this.game.bluemsxOverrideSettings;
   }
 
-  getBlueMSXArgumentsMap(): Map<string, string[]> {
-    return BlueMSXUtils.getCommandLineArgumentsMap();
+  getBlueMSXArgumentsStructure(): any[] {
+    return BlueMSXUtils.getCommandLineArgumentsStructure();
   }
 
   save() {
