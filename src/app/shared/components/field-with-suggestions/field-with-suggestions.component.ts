@@ -56,6 +56,20 @@ export class FieldWithSuggestionsComponent implements OnInit {
     event.stopPropagation();
   }
 
+  getLastIndexTrigger(inputText: string): number {
+    let lastIndexTrigger = inputText.lastIndexOf(this.trigger);
+    let done = lastIndexTrigger === -1;
+    while (!done) {
+      if (lastIndexTrigger === 0 || inputText.charAt(lastIndexTrigger - 1) === ' ') {
+        done = true;
+      } else {
+        lastIndexTrigger = inputText.lastIndexOf(this.trigger, lastIndexTrigger - 1);
+      }
+    }
+
+    return lastIndexTrigger;
+  }
+
   private showSuggestionsForGivenInput(inputText: string) {
     if (inputText) {
       const lastIndexTrigger = this.getLastIndexTrigger(inputText);
@@ -97,20 +111,6 @@ export class FieldWithSuggestionsComponent implements OnInit {
       this.suggestionsDropdown.close();
     }
     this.userInputOutput.emit(this.value);
-  }
-
-  getLastIndexTrigger(inputText: string): number {
-    let lastIndexTrigger = inputText.lastIndexOf(this.trigger);
-    let done = lastIndexTrigger === -1;
-    while (!done) {
-      if (lastIndexTrigger === 0 || inputText.charAt(lastIndexTrigger - 1) === ' ') {
-        done = true;
-      } else {
-        lastIndexTrigger = inputText.lastIndexOf(this.trigger, lastIndexTrigger - 1);
-      }
-    }
-
-    return lastIndexTrigger;
   }
 
   private setSuggestionsList(textToMatch: string | undefined, possibleSuggestions: string[] | undefined) {
