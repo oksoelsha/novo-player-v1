@@ -57,11 +57,10 @@ export class HardwareEditComponent extends PopupComponent implements OnInit, Aft
     }
 
     this.inputDevices = InputDevice.map((f, index) => {
-      const parts = f.split(':');
-      const device = parts[0];
+      const device = f.name;
       let version: string | null = null;
-      if (parts.length > 1) {
-        version = 'openMSX ' + parts[1] + ' ' + parts[2];
+      if (f.version) {
+        version = 'openMSX ' + f.version;
       }
       const translatedDevice = this.localizationService.translate('popups.edithardware.' + device);
       this.inputDeviceVersions.set(translatedDevice, version);

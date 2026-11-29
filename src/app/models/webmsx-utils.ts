@@ -84,7 +84,7 @@ export class WebMSXUtils {
     if (game.connectGFX9000) {
       this.addWebMSXPresets(webMSXParams, 'V9990');
     }
-    if (game.inputDevice === InputDevice.indexOf('mouse')) {
+    if (game.inputDevice === InputDevice.findIndex(device => device.name === 'mouse')) {
       webMSXParams.MOUSE_MODE	= 1;
     }
     this.addWebMSXPresets(webMSXParams, 'OPL4');

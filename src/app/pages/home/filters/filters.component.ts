@@ -118,7 +118,7 @@ export class FiltersComponent implements OnInit {
       this.machines = data;
     });
 
-    this.inputDevices = InputDevice.slice(1).map(f => this.localizationService.translate('popups.edithardware.' + f));
+    this.inputDevices = InputDevice.slice(1).map(f => this.localizationService.translate('popups.edithardware.' + f.name));
 
     this.fddModes = FDDMode.map(f => this.localizationService.translate('popups.edithardware.' + f));
 
@@ -292,7 +292,7 @@ export class FiltersComponent implements OnInit {
       this.filterButtons.push(new FilterButton(filter, this.localizationService.translate('common.machine'), filter.machine));
     } else if (filter instanceof InputDeviceFilter) {
       this.filterButtons.push(new FilterButton(filter, this.localizationService.translate('popups.edithardware.inputdevice'),
-        this.localizationService.translate('popups.edithardware.' + InputDevice[filter.inputDevice])));
+        this.localizationService.translate('popups.edithardware.' + InputDevice[filter.inputDevice].name)));
     } else if (filter instanceof FDDModeFilter) {
       this.filterButtons.push(new FilterButton(filter, '',
         'FDD: ' + this.localizationService.translate('popups.edithardware.' + FDDMode[filter.fddMode])));
