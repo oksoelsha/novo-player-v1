@@ -1,5 +1,5 @@
 export class VersionUtils {
-    static isVersionNewer(currentVersion: string, newVersion: string): boolean {
+    static isVersionNewer(currentVersion: string | null, newVersion: string | null): boolean {
         let answer = false;
         if (currentVersion && newVersion) {
             const currentVersionDigits = currentVersion.split('.');

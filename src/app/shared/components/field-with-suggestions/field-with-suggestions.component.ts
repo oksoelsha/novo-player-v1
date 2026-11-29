@@ -56,7 +56,7 @@ export class FieldWithSuggestionsComponent implements OnInit {
     event.stopPropagation();
   }
 
-  getLastIndexTrigger(inputText: string): number {
+  private getLastIndexTrigger(inputText: string): number {
     let lastIndexTrigger = inputText.lastIndexOf(this.trigger);
     let done = lastIndexTrigger === -1;
     while (!done) {
@@ -66,7 +66,6 @@ export class FieldWithSuggestionsComponent implements OnInit {
         lastIndexTrigger = inputText.lastIndexOf(this.trigger, lastIndexTrigger - 1);
       }
     }
-
     return lastIndexTrigger;
   }
 

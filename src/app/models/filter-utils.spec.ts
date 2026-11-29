@@ -1,3 +1,4 @@
+import { OperationCacheService } from '../services/operation-cache.service';
 import { FilterUtils } from './filter-utils';
 import { CompanyFilter } from './filter/company-filter';
 import { CountryFilter } from './filter/country-filter';
@@ -106,7 +107,7 @@ describe('FilterUtils', () => {
         }
       ]
     ];
-    const filters = FilterUtils.convertToFilters(filtersObject, null);
+    const filters = FilterUtils.convertToFilters(filtersObject, new OperationCacheService());
     expect(filters.filters.length).toEqual(13);
     expect(filters.filters[0][0]).toBeInstanceOf(MediumFilter);
     expect((filters.filters[0][0] as MediumFilter).medium).toEqual('rom');
