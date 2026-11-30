@@ -11,11 +11,13 @@ export class NewsService {
     private readonly latestNewsPath = PersistenceUtils.getStoragePath();
     private readonly latestNewsFile = path.join(this.latestNewsPath, 'latest-news');
     private latestNewsDates!: Map<string,number>;
-    private readonly sites: string[][] = [
+    private static readonly SITES: string[][] = [
         ['http://www.msxlaunchers.info/', 'http://www.msxlaunchers.info/feed', 'MSX Launchers'],
         ['https://www.msx.org/', 'https://www.msx.org/feed/news/', 'MSX Resource Center'],
-        ['https://www.msxblog.es/', 'https://www.msxblog.es/feed/', 'MSX Blog']
+        ['https://www.msxblog.es/', 'https://www.msxblog.es/feed/', 'MSX Blog'],
+        ['https://msxitalia.org/', 'https://msxitalia.org/feed/', 'Associazione MSX Italia']
     ];
+    private static readonly MAX_NEWS_COUNT = 15;
 
     constructor(private win: BrowserWindow, private errorLogService: ErrorLogService) {
         this.init();
@@ -31,7 +33,7 @@ export class NewsService {
     private async getNews() {
         const news: NewsItem[] = [];
         let updatedNews = false;
-        Promise.allSettled(this.sites.map(i => this.getFeedData(i))).then(results => {
+        Promise.allSettled(NewsService.SITES.map(i => this.getFeedData(i))).then(results => {
             results.forEach(result => {
                 if (result.status === 'fulfilled') {
                     news.push(...result.value.news);
@@ -45,7 +47,7 @@ export class NewsService {
             if (updatedNews) {
                 this.saveLatestNews();
             }
-            const truncatedNews = news.sort((a, b) => { return (a.pubDate < b.pubDate) ? 1 : -1 }).slice(0, 15);
+            const truncatedNews = news.sort((a, b) => { return (a.pubDate < b.pubDate) ? 1 : -1 }).slice(0, NewsService.MAX_NEWS_COUNT);
             this.win.webContents.send('getNewsResponse', new NewsCollection(updatedNews, truncatedNews));
         });
     }
@@ -79,7 +81,7 @@ export class NewsService {
             return new Map(JSON.parse(fileData.toString()));    
         } else {
             const initialMap = new Map();
-            this.sites.forEach(site => {
+            NewsService.SITES.forEach(site => {
                 initialMap.set(site[2], 0);
             });
             return initialMap;
