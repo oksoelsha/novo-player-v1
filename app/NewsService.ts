@@ -12,7 +12,7 @@ export class NewsService {
     private readonly latestNewsFile = path.join(this.latestNewsPath, 'latest-news');
     private latestNewsDates!: Map<string,number>;
     private static readonly SITES: string[][] = [
-        ['http://www.msxlaunchers.info/', 'http://www.msxlaunchers.info/feed', 'MSX Launchers'],
+        ['https://www.msxlaunchers.info/', 'https://msxlaunchers.info/feed', 'MSX Launchers'],
         ['https://www.msx.org/', 'https://www.msx.org/feed/news/', 'MSX Resource Center'],
         ['https://www.msxblog.es/', 'https://www.msxblog.es/feed/', 'MSX Blog'],
         ['https://msxitalia.org/', 'https://msxitalia.org/feed/', 'Associazione MSX Italia']

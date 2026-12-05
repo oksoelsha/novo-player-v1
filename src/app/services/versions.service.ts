@@ -67,7 +67,7 @@ export class VersionsService {
   }
 
   private async getScreenshotsVersionOnServer(): Promise<Map<string, string>> {
-    const url = 'http://msxlaunchers.info/openmsx-launcher/versions';
+    const url = 'https://msxlaunchers.info/openmsx-launcher/versions';
     return fetch(url)
       .then(res => res.text())
       .then(res => {
@@ -76,7 +76,7 @@ export class VersionsService {
   }
 
   private async getNovoVersionsOnServer(): Promise<Map<string, string>> {
-    const url = 'http://msxlaunchers.info/novo-player/novo-versions';
+    const url = 'https://msxlaunchers.info/novo-player/novo-versions';
     return fetch(url)
       .then(res => res.text())
       .then(res => {
