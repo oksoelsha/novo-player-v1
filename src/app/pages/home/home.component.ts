@@ -164,7 +164,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   private dragCounter = 0;
   private historyToUndoSubscription: Subscription;
   private scanEndSubscription: Subscription;
-  private scanProgressSubscription: Subscription;
+  private scanProgressSubscription!: Subscription;
   private newsSubscription: Subscription;
   private launchActivities: LaunchActivity[] = [];
   private launchActivitySubscription: Subscription;
@@ -260,6 +260,8 @@ export class HomeComponent implements OnInit, OnDestroy {
       } else if (KeyboardUtils.isZoomKeyPressed(event)) {
         this.windowService.zoom(event.key, event);
       } else if (KeyboardUtils.isCtrlOrCommandKeyPressed(event) && (event.key === 'f' || event.key === 'F')) {
+        event.preventDefault();
+        event.stopPropagation();
         this.searchDropdown.open();
       } else if (KeyboardUtils.isCtrlOrCommandKeyPressed(event) && (event.key === 't' || event.key === 'T')) {
         const listingsDropdownArray = this.listingsDropdown.toArray();
@@ -432,6 +434,10 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.newsSubscription.unsubscribe();
     this.launchActivitySubscription.unsubscribe();
     this.finshedOpenMSXProcessSubscription.unsubscribe();
+  }
+
+  trackByGame(index: number, game: Game): string {
+    return game.sha1Code;
   }
 
   handleOpenMenuEvents(opened: boolean) {
@@ -1286,11 +1292,14 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   }
 
-  private jumpToNearestGame(charachters: string) {
-    let index: number;
-    for (index = 0; index < this.games.length && !this.games[index].name.toLowerCase().startsWith(charachters.toLowerCase()); index++) { }
-    if (index < this.games.length) {
-      this.showInfo(this.games[index]);
+  private jumpToNearestGame(characters: string) {
+    const search = characters.toLowerCase();
+    const game = this.games.find(game =>
+      game.name.toLowerCase().startsWith(search)
+    );
+
+    if (game) {
+      this.showInfo(game);
     }
   }
 
@@ -1299,24 +1308,54 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   private showInfoBySha1Code(sha1Code: string) {
-    const match = this.games.filter(g => g.sha1Code === sha1Code);
-    this.showInfo(match[0]);
+    const game = this.games.find(g => g.sha1Code === sha1Code);
+    if (game) {
+      this.showInfo(game);
+    }
   }
 
   private sortGames(games: Game[]) {
-    games.sort((a: Game, b: Game) => {
-      if (!(a as any)[this.sortData.field]) {
-        return 1;
-      } else if (!(b as any)[this.sortData.field]) {
-        return -1;
-      } else if ((a as any)[this.sortData.field].toString().toLowerCase() < (b as any)[this.sortData.field].toString().toLowerCase()) {
-        return this.sortData.direction === SortDirection.ASC ? -1 : 1;
-      } else if ((a as any)[this.sortData.field].toString().toLowerCase() > (b as any)[this.sortData.field].toString().toLowerCase()) {
-        return this.sortData.direction === SortDirection.ASC ? 1 : -1;
-      } else {
-        return 0;
-      }
+    const field = this.sortData.field;
+    const ascending = this.sortData.direction === SortDirection.ASC;
+
+    const sortableGames = games.map((game, index) => {
+      const value = (game as any)[field];
+      return {
+        game,
+        index,
+        hasValue: !!value,
+        sortValue: value ? value.toString().toLowerCase() : ''
+      };
     });
+
+    sortableGames.sort((a, b) => {
+      if (!a.hasValue && !b.hasValue) {
+        return a.index - b.index;
+      }
+
+      if (!a.hasValue) {
+        return 1;
+      }
+
+      if (!b.hasValue) {
+        return -1;
+      }
+
+      if (a.sortValue < b.sortValue) {
+        return ascending ? -1 : 1;
+      }
+
+      if (a.sortValue > b.sortValue) {
+        return ascending ? 1 : -1;
+      }
+
+      return a.index - b.index;
+    });
+
+    for (let i = 0; i < sortableGames.length; i++) {
+      games[i] = sortableGames[i].game;
+    }
+
     this.games = this.games.slice();
   }
 

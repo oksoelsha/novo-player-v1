@@ -179,9 +179,9 @@
       </table>
       <div id="games-table-data" tabindex="-1" (keydown)="processKeyEventsOnTable($event)" #gamesTableData>
         <table *ngIf="displayMode === 'list'">
-          <tr *ngFor="let game of games" (click)="processClickOnGame($event, game)" id="{{ game.sha1Code }}"
+          <tr *ngFor="let game of games; trackBy: trackByGame" (click)="processClickOnGame($event, game)" id="{{ game.sha1Code }}"
             (contextmenu)="onContextMenu($event, game)">
-            <td class="medium-img"><img src="{{ game | gameMediumIcon }}" draggable="false"></td>
+            <td class="medium-img"><img [src]="game | gameMediumIcon" loading="lazy" decoding="async" draggable="false"></td>
             <ng-container *ngIf="(game | editRowMode : gameToRename); else editRow">
               <div class="name name-height">
                 <input id="gameNameEditInput" #gameNameEditInput type="text" spellcheck="false"
@@ -207,12 +207,13 @@
           </tr>
         </table>
         <table *ngIf="displayMode === 'screenshots'">
-          <tr *ngFor="let game of games" (click)="processClickOnGame($event, game)" id="{{ game.sha1Code }}"
+          <tr *ngFor="let game of games; trackBy: trackByGame" (click)="processClickOnGame($event, game)" id="{{ game.sha1Code }}"
             (contextmenu)="onContextMenu($event, game)">
             <td class="images-view-screenshot">
               <img
                 [src]="game | screenshotFilename : screenshotsPath : colecoScreenshotsPath : spectravideoScreenshotsPath : segaScreenshotsPath"
-                onerror="this.onerror=null; this.src='assets/images/noscrsht.png'" draggable="false">
+                loading="lazy" decoding="async" onerror="this.onerror=null; this.src='assets/images/noscrsht.png'"
+                draggable="false">
             </td>
             <td class="ps-2 images-view-data">
               <ng-container *ngIf="(game | editRowMode : gameToRename); else editRow">
