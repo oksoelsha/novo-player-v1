@@ -340,9 +340,7 @@
       "unknownerror": "Unknown error",
       "savesetup": "Save setup (machine, arguments, GFX9000)",
       "loadsetup": "Load setup",
-      "newlyadded30days": "Newly added in the last 30 days",
-      "gamelist": "Game List",
-      "newadditions": "New Additions"
+      "newlyadded30days": "Newly added in the last 30 days"
     },
     "managebackups": {
       "restore": "Restore",

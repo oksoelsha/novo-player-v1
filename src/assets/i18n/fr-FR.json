@@ -340,9 +340,7 @@
       "unknownerror": "Erreur inconnue",
       "savesetup": "Sauvegarder configuration (machine, arguments, GFX9000)",
       "loadsetup": "Charger configuration",
-      "newlyadded30days": "Nouveaux jeux ajoutés ces 30 derniers jours",
-      "gamelist": "Liste des jeux",
-      "newadditions": "Nouveaux annonces"
+      "newlyadded30days": "Nouveaux jeux ajoutés ces 30 derniers jours"
     },
     "managebackups": {
       "restore": "Restaurer",

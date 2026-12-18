@@ -5,11 +5,9 @@
     <div ngbDropdownMenu>
         <button *ngFor="let suggestion of suggestions" ngbDropdownItem (click)="onSelectSuggestion($event, suggestion.value)"
             #suggestionsList>
-
-            <span *ngIf="!suggestion.version">{{ suggestion.value }}</span>
-            <div *ngIf="suggestion.version" class="d-flex">
+            <div class="d-flex">
                 <div class="me-4">{{ suggestion.value }}</div>
-                <div class="text-white-50 ms-auto d-flex align-items-center side-note">
+                <div *ngIf="suggestion.version" class="text-white-50 ms-auto d-flex align-items-center side-note">
                     {{ sideNoteLabel }} {{ suggestion.version }}
                 </div>
             </div>

@@ -340,9 +340,7 @@
       "unknownerror": "Error desconocido",
       "savesetup": "Guardar configuración (máquina, argumentos, GFX9000)",
       "loadsetup": "Cargar configuración",
-      "newlyadded30days": "Nuevos anuncios (30 días)",
-      "gamelist": "Lista de juegos",
-      "newadditions": "Nuevos anuncios"
+      "newlyadded30days": "Nuevos anuncios (30 días)"
     },
     "managebackups": {
       "restore": "Restaurar",
