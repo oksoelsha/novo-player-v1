@@ -218,7 +218,7 @@ export class OpenMSXLaunchService {
             throw new Error('Could not determine the download filename');
         }
 
-        const tempGameFilePath = path.join(tempDirPath, remoteFilename);
+        const tempGameFilePath = path.join(tempDirPath, decodeURI(remoteFilename));
 
         const download = (url: string, redirectsRemaining = 5): Promise<QuickLaunchData> => {
             return new Promise((resolve, reject) => {
