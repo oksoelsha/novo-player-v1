@@ -70,6 +70,7 @@ export class RelatedGamesService {
         this.excludedStrings.add('y');
         this.excludedStrings.add('&');
         this.excludedStrings.add('super');
+        this.excludedStrings.add('msx');
     }
 
     private initIdToCluster() {
