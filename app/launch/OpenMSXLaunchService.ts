@@ -212,7 +212,15 @@ export class OpenMSXLaunchService {
 
     private async downloadGame(quickLaunchData: QuickLaunchData): Promise<QuickLaunchData> {
         const tempDirPath = fs.realpathSync(os.tmpdir());
-        const remoteFilename = new URL(quickLaunchData.file!).pathname.split('/').pop();
+        const downloadUrl = new URL(quickLaunchData.file!);
+
+        // First try to obtain the filename from the URL's query parameters.
+        // Otherwise, use the filename from the URL path.
+        const fileParameter = downloadUrl.searchParams.get('file');
+
+        const remoteFilename = fileParameter
+            ? path.posix.basename(fileParameter.replace(/\\/g, '/'))
+            : path.posix.basename(downloadUrl.pathname);
 
         if (!remoteFilename) {
             throw new Error('Could not determine the download filename');
