@@ -51,6 +51,7 @@ export class BlueMSXUtils {
       const specialCarts = [
         { value: 'scc', version: '>= 3.1.0' },
         { value: 'scc+', version: '>= 3.1.0' },
+        { value: 'SunriseIDE', version: '>= 3.1.0' },
         { value: 'GFX9000', version: '>= 3.2.0' },
         { value: 'VIDEO9000', version: '>= 3.2.0' }
       ];
