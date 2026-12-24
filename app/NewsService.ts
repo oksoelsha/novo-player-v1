@@ -38,7 +38,7 @@ export class NewsService {
                 if (result.status === 'fulfilled') {
                     news.push(...result.value.news);
                     const latestDate = this.latestNewsDates.get(result.value.site);
-                    if (latestDate !== undefined && latestDate < result.value.latestTime) {
+                    if (latestDate === undefined || latestDate < result.value.latestTime) {
                         updatedNews = true;
                         this.latestNewsDates.set(result.value.site, result.value.latestTime);
                     }
@@ -75,10 +75,20 @@ export class NewsService {
         });
     }
 
-    private getSavedLatestNews(): Map<string,number> {
+    private getSavedLatestNews(): Map<string, number> {
         if (fs.existsSync(this.latestNewsFile)) {
             const fileData = fs.readFileSync(this.latestNewsFile);
-            return new Map(JSON.parse(fileData.toString()));    
+
+            // Remove entries in the saved latest news that are not in the current list of sites to check.
+            // That happens when a site is removed from the list in a new version of the player.
+            const latestNewsDates = new Map<string, number>(JSON.parse(fileData.toString()));
+            const siteNames = new Set(NewsService.SITES.map(site => site[2]));
+            latestNewsDates.forEach((_, name) => {
+                if (!siteNames.has(name)) {
+                    latestNewsDates.delete(name);
+                }
+            });
+            return latestNewsDates;
         } else {
             const initialMap = new Map();
             NewsService.SITES.forEach(site => {
