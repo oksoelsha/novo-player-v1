@@ -59,7 +59,8 @@ export class EmulatorRepositoryService implements UpdateListerner {
         const self = this;
         const options = {
             ignoreAttributes: false,
-            attributeNamePrefix: '@_'
+            attributeNamePrefix: '@_',
+            htmlEntities: true
         };
         let isNewFormat = false;
         const parser = new XMLParser(options);
@@ -108,7 +109,9 @@ export class EmulatorRepositoryService implements UpdateListerner {
 
     private parseStandardSoftwaredb(softwaredbFilenames: string[]) {
         const self = this;
-        const parser = new XMLParser();
+        const parser = new XMLParser({
+            htmlEntities: true
+        });
         for (const softwaredbFilename of softwaredbFilenames) {
             if (fs.existsSync(softwaredbFilename)) {
                 fs.readFile(softwaredbFilename, (err, data) => {

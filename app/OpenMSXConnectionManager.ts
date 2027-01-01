@@ -38,6 +38,7 @@ export class OpenMSXConnectionManager {
         const data = buffer.toString();
         const parser = new XMLParser({
             ignoreAttributes: false,
+            htmlEntities: true,
         });
         const result = parser.parse(data);
         if (result.reply) {
@@ -80,6 +81,7 @@ export class OpenMSXConnectionManager {
             const data = buffer.toString();
             const parser = new XMLParser({
                 ignoreAttributes: false,
+                htmlEntities: true,
             });
             const result = parser.parse(data);
             if (result.update) {
