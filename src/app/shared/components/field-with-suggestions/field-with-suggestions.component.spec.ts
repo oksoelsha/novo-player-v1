@@ -20,7 +20,7 @@ describe('FieldWithSuggestionsComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(FieldWithSuggestionsComponent);
     component = fixture.componentInstance;
-    component.suggestionsMap = new Map();
+    component.suggestionsStructure = [];
     fixture.detectChanges();
   });
 

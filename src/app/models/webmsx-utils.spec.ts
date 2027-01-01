@@ -119,7 +119,7 @@ describe('WebMSXUtils', () => {
 
     game = new Game('nameDiskAndMouse', '1', 1);
     game.setDiskA('diskA');
-    game.setInputDevice(InputDevice.indexOf('mouse'));
+    game.setInputDevice(InputDevice.findIndex(i => i.name === 'mouse'));
     expect(WebMSXUtils.getWebMSXParams(game)).toEqual({DISK: 'diskA', MOUSE_MODE: 1, PRESETS: 'OPL4,MSXMUSIC'});
 
     game = new Game('nameRomAndStandardWebMSXMachine', '1', 1);
