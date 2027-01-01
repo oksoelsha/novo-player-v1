@@ -454,6 +454,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   handleOpenSearch(opened: boolean) {
     this.handleOpenMenuEvents(opened);
     this.searchMenuOpen = opened;
+    if (!opened) {
+      // this runs after the timeout in handleOpenMenuEvents() that moves the focus to the games table
+      this.clearLeftoverCaret();
+    }
   }
 
   handleOpenNews(opened: boolean) {
@@ -598,6 +602,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   cancelEditMode() {
     this.gameToRename = null;
     this.editedGameName = undefined;
+    this.clearLeftoverCaret();
   }
 
   remove(event: any, game: Game, fromActionsMenu: boolean = false) {
@@ -1301,6 +1306,19 @@ export class HomeComponent implements OnInit, OnDestroy {
     if (game) {
       this.showInfo(game);
     }
+  }
+
+  /*
+  * Hiding or removing a focused text field leaves its caret behind in the document. Chromium then looks for a visible position
+  * for that caret on every frame by going through all the rows of the games table, which slows down the whole page.
+  */
+  private clearLeftoverCaret() {
+    setTimeout(() => {
+      // don't remove the caret of another text field that got the focus in the meantime
+      if (!(document.activeElement instanceof HTMLInputElement)) {
+        window.getSelection()?.removeAllRanges();
+      }
+    }, 0);
   }
 
   private isEditMode(): boolean {
